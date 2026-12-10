@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biodata dan CV pribadi">
+  <title>Biodata / CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero" id="home">
+    <nav class="nav">
+      <a class="brand" href="#home">CV<span>.</span></a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#pendidikan">Pendidikan</a></li>
+        <li><a href="#pengalaman">Pengalaman</a></li>
+        <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#kontak" class="btn-nav">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-inner container">
+      <div class="hero-text">
+        <p class="eyebrow">Halo, saya</p>
+        <h1>Nama <span class="accent">Lengkap</span></h1>
+        <p class="role">Web Developer &bull; Desainer &bull; Freelancer</p>
+        <p class="lead">
+          Saya membantu membangun produk digital yang rapi, cepat, dan mudah digunakan.
+          Terbuka untuk peluang kerja dan kolaborasi.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#kontak">Hubungi Saya</a>
+          <a class="btn ghost" href="#pengalaman">Lihat Pengalaman</a>
+        </div>
+        <div class="hero-meta">
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            Kota, Indonesia
+          </span>
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Tersedia untuk kerja
+          </span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <div class="photo-placeholder" aria-label="Foto profil">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20 21a8 8 0 0 0-16 0"/>
+              <circle cx="12" cy="8" r="4"/>
+            </svg>
+            <span>Foto Anda</span>
+          </div>
+        </div>
+        <div class="badge">
+          <strong>3+</strong>
+          <span>Tahun<br>Pengalaman</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="tentang">
+      <div class="container grid-2">
+        <div class="section-head">
+          <p class="eyebrow">Tentang Saya</p>
+          <h2>Profil singkat &amp; <span class="accent">biodata</span></h2>
+          <p class="muted">
+            Tulis deskripsi singkat tentang diri Anda di sini. Jelaskan latar belakang,
+            minat, dan nilai yang Anda bawa dalam pekerjaan.
+          </p>
+        </div>
+        <div class="card bio-card">
+          <ul class="bio-list">
+            <li><span class="bio-label">Nama</span><span class="bio-value">Nama Lengkap Anda</span></li>
+            <li><span class="bio-label">Tanggal Lahir</span><span class="bio-value">1 Januari 2000</span></li>
+            <li><span class="bio-label">Alamat</span><span class="bio-value">Kota, Provinsi, Indonesia</span></li>
+            <li><span class="bio-label">Email</span><span class="bio-value"><a href="mailto:email@contoh.com">email@contoh.com</a></span></li>
+            <li><span class="bio-label">Telepon</span><span class="bio-value"><a href="tel:+6281234567890">+62 812-3456-7890</a></span></li>
+            <li><span class="bio-label">Status</span><span class="bio-value"><span class="pill available">Tersedia</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="pendidikan">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Pendidikan</p>
+          <h2>Riwayat <span class="accent">pendidikan</span></h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content card">
+              <span class="timeline-year">2018 &ndash; 2022</span>
+              <h3>S1 Teknik Informatika</h3>
+              <p class="place">Universitas Contoh</p>
+              <p class="muted">IPK 3.75/4.00. Fokus pada pengembangan web dan rekayasa perangkat lunak.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content card">
+              <span class="timeline-year">2015 &ndash; 2018</span>
+              <h3>SMA / SMK</h3>
+              <p class="place">Sekolah Contoh</p>
+              <p class="muted">Jurusan IPA / RPL. Aktif di organisasi dan kegiatan teknologi.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pengalaman">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Pengalaman</p>
+          <h2>Pengalaman <span class="accent">kerja</span></h2>
+        </div>
+        <div class="cards">
+          <article class="card exp-card">
+            <div class="exp-top">
+              <div>
+                <h3>Frontend Developer</h3>
+                <p class="place">PT Contoh Digital</p>
+              </div>
+              <span class="timeline-year">2023 &ndash; Sekarang</span>
+            </div>
+            <ul class="bullets">
+              <li>Membangun antarmuka web responsif dengan HTML, CSS, dan JavaScript.</li>
+              <li>Kolaborasi dengan tim desain untuk menerjemahkan mockup ke kode.</li>
+              <li>Optimasi performa dan aksesibilitas halaman.</li>
+            </ul>
+          </article>
+          <article class="card exp-card">
+            <div class="exp-top">
+              <div>
+                <h3>Web Developer Intern</h3>
+                <p class="place">Studio Kreatif</p>
+              </div>
+              <span class="timeline-year">2022 &ndash; 2023</span>
+            </div>
+            <ul class="bullets">
+              <li>Membantu pengembangan website company profile klien.</li>
+              <li>Maintenance dan perbaikan bug pada proyek berjalan.</li>
+              <li>Belajar workflow tim dan version control (Git).</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="keahlian">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Keahlian</p>
+          <h2>Skill &amp; <span class="accent">tools</span></h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill card">
+            <div class="skill-top"><span>HTML &amp; CSS</span><span class="skill-pct">90%</span></div>
+            <div class="bar"><div class="bar-fill" style="--w:90%"></div></div>
+          </div>
+          <div class="skill card">
+            <div class="skill-top"><span>JavaScript</span><span class="skill-pct">80%</span></div>
+            <div class="bar"><div class="bar-fill" style="--w:80%"></div></div>
+          </div>
+          <div class="skill card">
+            <div class="skill-top"><span>UI/UX Design</span><span class="skill-pct">75%</span></div>
+            <div class="bar"><div class="bar-fill" style="--w:75%"></div></div>
+          </div>
+          <div class="skill card">
+            <div class="skill-top"><span>Git &amp; GitHub</span><span class="skill-pct">85%</span></div>
+            <div class="bar"><div class="bar-fill" style="--w:85%"></div></div>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">Figma</span>
+          <span class="tag">Responsive Design</span>
+          <span class="tag">REST API</span>
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Teamwork</span>
+          <span class="tag">Komunikasi</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kontak">
+      <div class="container grid-2 contact-grid">
+        <div class="section-head">
+          <p class="eyebrow">Kontak</p>
+          <h2>Mari <span class="accent">terhubung</span></h2>
+          <p class="muted">Punya proyek atau peluang? Kirim pesan, saya akan balas secepatnya.</p>
+          <div class="contact-list">
+            <a class="contact-item" href="mailto:email@contoh.com">
+              <span class="contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="m22 7-8.97 6.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <span><small>Email</small><strong>email@contoh.com</strong></span>
+            </a>
+            <a class="contact-item" href="tel:+6281234567890">
+              <span class="contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg>
+              </span>
+              <span><small>Telepon</small><strong>+62 812-3456-7890</strong></span>
+            </a>
+          </div>
+        </div>
+        <form class="card contact-form" id="contact-form" novalidate>
+          <label>
+            <span>Nama</span>
+            <input type="text" name="nama" placeholder="Nama Anda" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="email@contoh.com" required>
+          </label>
+          <label>
+            <span>Pesan</span>
+            <textarea name="pesan" rows="5" placeholder="Tulis pesan Anda..." required></textarea>
+          </label>
+          <button type="submit" class="btn primary full">Kirim Pesan</button>
+          <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Nama Lengkap. Dibuat dengan sepenuh hati.</p>
+      <a class="back-top" href="#home">Kembali ke atas &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
