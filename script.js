@@ -168,6 +168,16 @@
         <span><small>Telepon</small><strong>${esc(kontak.telepon)}</strong></span>
       </a>`);
   }
+  const waNumber = String(kontak.whatsapp || kontak.teleponLink || "").replace(/[^\d]/g, "");
+  if (waNumber) {
+    contactItems.push(`
+      <a class="contact-item" href="https://wa.me/${esc(waNumber)}" target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 8.8c.3-.5.7-.5 1-.4l1 1.6c.2.3.1.6-.1.9l-.5.6a6 6 0 0 0 3.1 3.1l.6-.5c.3-.2.6-.3.9-.1l1.6 1c.3.2.3.7.1 1a3 3 0 0 1-2.4 1.4c-2.9 0-6-3.1-6-6 0-.9.3-1.8.7-2.6Z"/></svg>
+        </span>
+        <span><small>WhatsApp</small><strong>${esc(kontak.whatsapp || kontak.telepon || waNumber)}</strong></span>
+      </a>`);
+  }
   setHTML("contact-list", contactItems.join(""));
 
   // Social links
@@ -253,6 +263,17 @@ if (form && note) {
     }
 
     const cfg = window.CV_DATA || {};
+
+    // Mode WhatsApp
+    const waNumber = String((cfg.kontak && (cfg.kontak.whatsapp || cfg.kontak.teleponLink)) || '').replace(/[^\d]/g, '');
+    if (cfg.formMode === 'whatsapp' && waNumber) {
+      const teks = `Halo, saya ${nama} (${email}).\n\n${pesan}`;
+      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(teks)}`, '_blank', 'noopener');
+      note.textContent = 'Membuka WhatsApp...';
+      form.reset();
+      return;
+    }
+
     const targetEmail = (cfg.kontak && cfg.kontak.email) || (cfg.biodata && cfg.biodata.email) || 'email@contoh.com';
 
     // Mode endpoint (Formspree/Getform/etc)

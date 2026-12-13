@@ -21,7 +21,7 @@ Semua konten website dibaca dari `config.js` — tidak perlu edit HTML.
 - `keahlian[]` (nama, persen)
 - `tags[]`
 - `kontak` (email, telepon, github/linkedin/instagram/website)
-- `formMode`: `"mailto"` (default) atau `"endpoint"` + `formEndpoint` (Formspree/Getform)
+- `formMode`: `"whatsapp"` (default, pakai `kontak.whatsapp`/`teleponLink`), `"mailto"`, atau `"endpoint"` + `formEndpoint` (Formspree/Getform)
 
 ## Deploy ke Vercel
 

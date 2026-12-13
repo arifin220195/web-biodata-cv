@@ -94,6 +94,7 @@ window.CV_DATA = {
     email: "email@contoh.com",
     telepon: "+62 812-3456-7890",
     teleponLink: "+6281234567890",
+    whatsapp: "+6281234567890",   // nomor WA format internasional (628...), kosongkan "" jika tak dipakai
     // Link sosial (kosongkan "" jika tidak dipakai)
     github: "",
     linkedin: "",
@@ -102,9 +103,10 @@ window.CV_DATA = {
   },
 
   // ---- Pengaturan form ----
-  // "mailto" = buka aplikasi email (tanpa backend)
-  // atau isi dengan URL endpoint (Formspree/Getform/dll) untuk kirim langsung
-  formMode: "mailto",
+  // "whatsapp" = buka chat WhatsApp (pakai kontak.whatsapp / teleponLink)
+  // "mailto"   = buka aplikasi email (tanpa backend)
+  // "endpoint" = kirim ke URL (Formspree/Getform/dll) via formEndpoint
+  formMode: "whatsapp",
   formEndpoint: "",
 
   // ---- Footer ----
