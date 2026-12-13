@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biodata dan CV pribadi">
+  <title>Biodata / CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero" id="home">
+    <nav class="nav">
+      <a class="brand" href="#home" id="brand">CV<span>.</span></a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#pendidikan">Pendidikan</a></li>
+        <li><a href="#pengalaman">Pengalaman</a></li>
+        <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#kontak" class="btn-nav">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-inner container">
+      <div class="hero-text">
+        <p class="eyebrow">Halo, saya</p>
+        <h1><span id="hero-nama-depan">Nama</span> <span class="accent" id="hero-nama-belakang">Lengkap</span></h1>
+        <p class="role" id="hero-peran"></p>
+        <p class="lead" id="hero-tagline"></p>
+        <div class="hero-actions">
+          <a class="btn primary" id="btn-utama" href="#kontak">Hubungi Saya</a>
+          <a class="btn ghost" id="btn-sekunder" href="#pengalaman">Lihat Pengalaman</a>
+        </div>
+        <div class="hero-meta">
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            <span id="hero-lokasi"></span>
+          </span>
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span id="hero-status"></span>
+          </span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <img id="profile-photo" class="profile-photo" src="" alt="Foto profil" style="display:none;">
+          <div class="photo-placeholder" id="photo-placeholder" aria-label="Foto profil">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20 21a8 8 0 0 0-16 0"/>
+              <circle cx="12" cy="8" r="4"/>
+            </svg>
+            <span>Foto Anda</span>
+          </div>
+        </div>
+        <div class="badge">
+          <strong id="badge-tahun"></strong>
+          <span id="badge-label"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="tentang">
+      <div class="container grid-2">
+        <div class="section-head">
+          <p class="eyebrow">Tentang Saya</p>
+          <h2>Profil singkat &amp; <span class="accent">biodata</span></h2>
+          <p class="muted" id="tentang-deskripsi"></p>
+        </div>
+        <div class="card bio-card">
+          <ul class="bio-list" id="bio-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="pendidikan">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Pendidikan</p>
+          <h2>Riwayat <span class="accent">pendidikan</span></h2>
+        </div>
+        <div class="timeline" id="pendidikan-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="pengalaman">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Pengalaman</p>
+          <h2>Pengalaman <span class="accent">kerja</span></h2>
+        </div>
+        <div class="cards" id="pengalaman-list"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="keahlian">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Keahlian</p>
+          <h2>Skill &amp; <span class="accent">tools</span></h2>
+        </div>
+        <div class="skills-grid" id="keahlian-list"></div>
+        <div class="tags" id="tags-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="kontak">
+      <div class="container grid-2 contact-grid">
+        <div class="section-head">
+          <p class="eyebrow">Kontak</p>
+          <h2>Mari <span class="accent">terhubung</span></h2>
+          <p class="muted">Punya proyek atau peluang? Kirim pesan, saya akan balas secepatnya.</p>
+          <div class="contact-list" id="contact-list"></div>
+          <div class="social-links" id="social-links"></div>
+        </div>
+        <form class="card contact-form" id="contact-form" novalidate>
+          <label>
+            <span>Nama</span>
+            <input type="text" name="nama" placeholder="Nama Anda" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="email@contoh.com" required>
+          </label>
+          <label>
+            <span>Pesan</span>
+            <textarea name="pesan" rows="5" placeholder="Tulis pesan Anda..." required></textarea>
+          </label>
+          <button type="submit" class="btn primary full">Kirim Pesan</button>
+          <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> <span id="footer-nama"></span>. <span id="footer-text"></span></p>
+      <a class="back-top" href="#home">Kembali ke atas &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

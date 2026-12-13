@@ -1,0 +1,2177 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+## MyCareer — Personal Website, CV & Digital Portfolio Platform
+
+**Versi:** 1.0  
+**Status:** Spesifikasi MVP  
+**Model bisnis:** SaaS + Done-for-you Service  
+**Target pasar awal:** Siswa SMK dan individu  
+**Target pasar lanjutan:** Mahasiswa, fresh graduate, profesional, freelancer, dan institusi pendidikan.
+
+---
+
+# BAGIAN I — PRODUCT OVERVIEW
+
+## 1. Latar Belakang
+
+Banyak orang memiliki pengalaman, keterampilan, pendidikan, dan hasil pekerjaan, tetapi tidak mempunyai media yang terstruktur untuk menyimpan dan menampilkannya.
+
+CV konvensional hanya menampilkan ringkasan informasi. Pengalaman seperti PKL, kegiatan organisasi, proyek sekolah, dan dokumentasi pekerjaan sering kali tidak terdokumentasi dengan baik.
+
+MyCareer hadir sebagai platform yang membantu seseorang membangun identitas profesional digital melalui satu akun.
+
+Pengguna dapat:
+- Membuat profil profesional.
+- Membuat website pribadi.
+- Mengelola riwayat pendidikan dan pengalaman.
+- Mendokumentasikan kegiatan PKL.
+- Menyimpan foto, video, dan dokumen.
+- Membuat CV visual dan ATS-friendly.
+- Menerbitkan portofolio secara online.
+
+## 2. Product Vision
+
+"Setiap orang memiliki ruang digital untuk menyimpan, mengembangkan, dan menunjukkan perjalanan pendidikan serta profesionalnya."
+
+## 3. Product Mission
+
+1. Mempermudah pembuatan CV profesional.
+2. Menyediakan website pribadi tanpa kemampuan coding.
+3. Membantu siswa mendokumentasikan pengalaman PKL.
+4. Menyatukan biodata, pengalaman, dan portofolio.
+5. Membantu pengguna membangun personal branding sejak dini.
+
+## 4. Target Pengguna
+
+### Primary users
+
+**A. Siswa SMK**
+- Membutuhkan CV untuk PKL dan pekerjaan.
+- Memiliki pengalaman praktik.
+- Membutuhkan jurnal kegiatan.
+- Memerlukan tempat penyimpanan laporan dan dokumentasi.
+
+**B. Fresh Graduate**
+- Membutuhkan CV profesional.
+- Memiliki pengalaman magang, organisasi, dan proyek.
+- Membutuhkan portofolio.
+
+### Secondary users
+
+- Mahasiswa.
+- Pencari kerja.
+- Profesional.
+- Freelancer.
+- Kreator.
+
+### Supporting users
+
+**Pembimbing PKL / Mentor**
+
+Memiliki akses terbatas untuk melihat jurnal siswa dan memberikan komentar atau evaluasi jika siswa memberikan izin.
+
+---
+
+# BAGIAN II — PRODUCT SCOPE
+
+## 5. Fitur Utama MVP
+
+MVP terdiri dari sembilan modul.
+
+| No. | Modul | Prioritas |
+|---|---|---|
+| 1 | Authentication & User Management | P0 |
+| 2 | Profile Builder | P0 |
+| 3 | Education & Experience Manager | P0 |
+| 4 | Experience Journal / PKL | P0 |
+| 5 | Document & Media Storage | P0 |
+| 6 | Personal Website Builder | P0 |
+| 7 | Template & Theme System | P0 |
+| 8 | CV / Resume PDF Generator | P0 |
+| 9 | Mentor Access & Review | P1 |
+
+P0 = harus tersedia untuk MVP.  
+P1 = fitur pendukung yang dapat dirilis setelah fungsi inti stabil.
+
+## 6. Fitur di Luar MVP
+
+Fitur berikut tidak dikerjakan pada tahap pertama:
+
+- Manajemen banyak sekolah.
+- Dashboard administrasi sekolah.
+- Manajemen kelas dan rombongan belajar.
+- AI CV Writer.
+- AI Job Matching.
+- Integrasi lowongan kerja.
+- Pembayaran otomatis.
+- Custom domain pengguna.
+- Analitik pengunjung tingkat lanjut.
+- Mobile application.
+- Sistem penilaian PKL yang kompleks.
+
+Arsitektur harus memungkinkan fitur tersebut ditambahkan tanpa membongkar seluruh sistem.
+
+---
+
+# BAGIAN III — FUNCTIONAL REQUIREMENTS
+
+## 7. Authentication & Account Management
+
+Pengguna dapat:
+
+- Registrasi dengan email dan password.
+- Login dan logout.
+- Reset password.
+- Mengubah informasi akun.
+- Menghapus akun.
+- Memverifikasi email.
+
+Kategori akun:
+- Student.
+- Job Seeker.
+- Professional.
+- Freelancer.
+- Mentor.
+
+Pada MVP, mentor tidak harus memiliki dashboard khusus sekolah. Akses mentor dapat diberikan melalui undangan dari pemilik jurnal.
+
+## 8. Profile Builder
+
+Setiap pengguna memiliki satu profil utama.
+
+### A. Personal Information
+
+Field:
+- Full Name.
+- Profile Photo.
+- Professional Title.
+- Email.
+- Phone / WhatsApp.
+- Address (opsional).
+- Birth Date (opsional).
+- LinkedIn.
+- Website.
+- Social Media.
+
+### B. About Me
+
+- Professional Summary.
+- Personal Description.
+- Career Objective.
+
+### C. Education
+
+Setiap pengguna dapat menambahkan banyak riwayat pendidikan.
+
+Field:
+- Institution.
+- Education Level.
+- Major.
+- Start Year.
+- End Year.
+- Description.
+- Achievement.
+
+### D. Skills
+
+Field:
+- Skill Name.
+- Skill Category.
+- Proficiency Level.
+- Description.
+
+Kategori:
+- Technical Skills.
+- Soft Skills.
+- Language Skills.
+- Other Skills.
+
+### E. Achievements
+
+Field:
+- Achievement Name.
+- Institution.
+- Date.
+- Description.
+- Supporting Document.
+
+Semua data mendukung Create, Read, Update, Delete (CRUD).
+
+## 9. Experience Manager
+
+Mendukung beberapa jenis pengalaman:
+
+- Internship / PKL.
+- Work Experience.
+- Organization.
+- Volunteer.
+- Training.
+- Freelance.
+
+Setiap pengalaman memiliki:
+
+- Title / Position.
+- Company / Institution.
+- Location.
+- Start Date.
+- End Date.
+- Description.
+- Responsibilities.
+- Achievements.
+- Supporting Documents.
+
+Pengguna dapat menambahkan pengalaman tanpa batas jumlah secara fungsional, dengan batas kapasitas dan paket yang dapat ditentukan kemudian.
+
+## 10. Experience Journal / PKL System
+
+Ini merupakan fitur diferensiasi produk.
+
+### A. Internship Information
+
+Field:
+- Company Name.
+- Company Address.
+- Department.
+- Internship Position.
+- Start Date.
+- End Date.
+- School Name.
+- School Supervisor.
+- Workplace Supervisor.
+- Internship Description.
+- Learning Objectives.
+
+### B. Daily Activity Journal
+
+Setiap kegiatan mempunyai:
+
+- Activity Date.
+- Activity Title.
+- Activity Description.
+- Tasks.
+- Results.
+- Skills Learned.
+- Photo Documentation.
+- Supporting Files.
+
+Fungsi:
+- Tambah kegiatan.
+- Edit kegiatan.
+- Hapus kegiatan.
+- Lihat berdasarkan tanggal.
+- Filter berdasarkan periode.
+- Tampilan timeline.
+- Ekspor jurnal menjadi PDF pada tahap pengembangan berikutnya.
+
+### C. Documentation Gallery
+
+Mendukung:
+- Foto.
+- Video melalui link atau unggahan yang diizinkan.
+- Dokumen.
+- Deskripsi dokumentasi.
+- Tanggal kegiatan.
+
+### D. Project Results
+
+Pengguna dapat menghubungkan kegiatan dengan hasil proyek.
+
+Contoh:
+
+Proyek: Instalasi Jaringan LAN.
+
+Informasi:
+- Permasalahan.
+- Tujuan.
+- Proses pengerjaan.
+- Tools yang digunakan.
+- Hasil akhir.
+- Foto.
+- Video demonstrasi.
+- File pendukung.
+
+### E. Internship Report
+
+Pengguna dapat mengunggah laporan PKL dalam PDF.
+
+Pada MVP, laporan disimpan dan dapat diatur aksesnya. Pembuatan laporan otomatis dari jurnal menjadi fitur lanjutan.
+
+### F. Mentor Access
+
+Alur:
+1. Pemilik jurnal membuat undangan mentor.
+2. Sistem menghasilkan undangan dengan token unik.
+3. Mentor login atau membuat akun.
+4. Pemilik menyetujui akses mentor.
+5. Mentor dapat melihat jurnal yang diizinkan.
+6. Mentor dapat memberikan komentar dan evaluasi.
+7. Pemilik dapat mencabut akses kapan saja.
+
+Hak akses mentor bersifat terbatas dan tidak dapat mengubah biodata atau menghapus jurnal siswa.
+
+## 11. Document & Media Storage
+
+Jenis dokumen:
+- PDF.
+- JPG / JPEG.
+- PNG.
+- WEBP.
+- Format video yang didukung, jika diaktifkan.
+
+Setiap file memiliki:
+- File Name.
+- File Type.
+- File Size.
+- Upload Date.
+- Owner.
+- Related Experience / Project.
+- Visibility.
+
+Tingkat akses:
+- Private.
+- Public.
+- Unlisted.
+
+Dokumen pribadi tidak boleh bisa diakses hanya dengan menebak URL file.
+
+## 12. Personal Website Builder
+
+Setiap pengguna memiliki satu website publik.
+
+Contoh:
+
+https://arifin.mycareer.id
+
+### A. Website Sections
+
+1. Hero / Introduction.
+2. About Me.
+3. Education.
+4. Experience.
+5. Skills.
+6. Projects.
+7. Experience Journal.
+8. Certificates.
+9. Achievements.
+10. Contact.
+
+### B. Theme Customization
+
+Pengguna dapat mengatur:
+
+- Template.
+- Primary Color.
+- Secondary Color.
+- Font.
+- Font Size.
+- Layout.
+- Profile Photo.
+- Banner.
+- Section Visibility.
+- Section Order.
+- Navigation Menu.
+
+### C. Visual Editor
+
+Pengguna memilih template yang sudah disediakan kemudian mengubah:
+- Warna.
+- Font.
+- Gambar.
+- Isi teks.
+- Urutan section.
+- Tampilan elemen.
+
+### D. Limited Block Editor
+
+Pengguna dapat:
+- Menambahkan section yang tersedia.
+- Menyembunyikan section.
+- Mengurutkan section.
+- Mengganti jenis layout dalam batas template.
+- Menambahkan elemen seperti teks, gambar, tombol, dan galeri.
+
+MVP tidak menyediakan kebebasan mengedit HTML/CSS atau membuat layout tanpa batas.
+
+### E. Website Publishing
+
+Fitur:
+- Preview.
+- Save Draft.
+- Publish.
+- Unpublish.
+- Edit URL slug.
+- Public / Private.
+- SEO Title.
+- SEO Description.
+
+URL menggunakan wildcard subdomain:
+
+{username}.mycareer.id
+
+Satu username harus unik dan tervalidasi.
+
+## 13. CV / Resume Builder
+
+### A. CV Types
+
+1. Professional CV.
+2. ATS-Friendly Resume.
+3. Student CV.
+4. Internship CV.
+5. Creative Portfolio CV.
+
+### B. PDF Export
+
+Pengguna dapat:
+- Memilih template.
+- Mengatur bagian yang ditampilkan.
+- Mengatur urutan bagian.
+- Mengatur ukuran A4.
+- Memilih satu atau beberapa halaman.
+- Melihat preview.
+- Mengunduh PDF.
+
+### C. ATS Requirements
+
+Template ATS:
+- Mengutamakan satu kolom.
+- Menggunakan heading standar.
+- Menghindari layout kompleks.
+- Tidak menggunakan grafik sebagai pengganti teks.
+- Memastikan teks PDF dapat diekstrak.
+- Mendukung urutan informasi kronologis terbalik.
+
+ATS-friendly tidak menjamin CV lolos seleksi. Sistem hanya mengoptimalkan keterbacaan dan struktur dokumen.
+
+### D. Multiple Resume Profiles
+
+Pengguna dapat membuat beberapa versi CV dari satu sumber profil.
+
+Contoh:
+- CV untuk teknisi.
+- CV untuk administrasi.
+- CV untuk magang.
+
+Perubahan pada data utama tidak boleh merusak versi CV yang sudah disimpan. Simpan konfigurasi dan snapshot data saat CV diterbitkan.
+
+---
+
+# BAGIAN IV — USER EXPERIENCE
+
+## 14. Onboarding
+
+Setelah registrasi, pengguna memilih kategori:
+
+- Saya siswa SMK.
+- Saya mahasiswa.
+- Saya fresh graduate.
+- Saya profesional.
+- Saya freelancer.
+
+Sistem memberikan panduan berdasarkan pilihan.
+
+Contoh untuk siswa SMK:
+
+1. Lengkapi biodata.
+2. Masukkan pendidikan.
+3. Tambahkan pengalaman PKL.
+4. Dokumentasikan kegiatan.
+5. Tambahkan proyek.
+6. Buat CV.
+7. Terbitkan website.
+
+Pengguna dapat melewati langkah yang belum diperlukan.
+
+## 15. Dashboard
+
+Komponen:
+- Welcome Message.
+- Profile Completion.
+- Website Status.
+- Website URL.
+- CV List.
+- Recent Activities.
+- Experience Summary.
+- Storage Usage.
+- Quick Actions.
+
+Quick Actions:
+- Edit Biodata.
+- Tambah Pengalaman.
+- Tambah Jurnal PKL.
+- Tambah Proyek.
+- Buat CV.
+- Preview Website.
+
+## 16. Autosave
+
+MVP harus mendukung penyimpanan otomatis pada form editor dengan indikator:
+
+- Saving...
+- Saved.
+- Failed to Save.
+
+Sistem tidak boleh menghilangkan data pengguna ketika terjadi kesalahan jaringan.
+
+## 17. Responsive Design
+
+Prioritas perangkat:
+1. Mobile.
+2. Desktop.
+3. Tablet.
+
+Siswa harus dapat mengunggah foto kegiatan dan memperbarui jurnal melalui smartphone.
+
+Editor website dapat menggunakan navigasi tab pada mobile.
+
+---
+
+# BAGIAN V — SITEMAP
+
+## 18. Public Website
+
+/
+- /templates
+- /features
+- /pricing
+- /about
+- /guide
+- /login
+- /register
+- /forgot-password
+
+## 19. User Dashboard
+
+/dashboard
+- /dashboard/profile
+- /dashboard/education
+- /dashboard/experience
+- /dashboard/experience/new
+- /dashboard/internship
+- /dashboard/internship/:id
+- /dashboard/internship/:id/journal
+- /dashboard/internship/:id/documents
+- /dashboard/internship/:id/mentor
+- /dashboard/projects
+- /dashboard/projects/:id
+- /dashboard/skills
+- /dashboard/certificates
+- /dashboard/documents
+- /dashboard/website
+- /dashboard/website/editor
+- /dashboard/website/theme
+- /dashboard/resumes
+- /dashboard/resumes/:id
+- /dashboard/settings
+
+## 20. Public User Website
+
+/{username}
+- /{username}/about
+- /{username}/education
+- /{username}/experience
+- /{username}/projects
+- /{username}/journal
+- /{username}/certificates
+- /{username}/contact
+
+Halaman publik dapat dikonfigurasi. Tidak semua pengguna harus mengaktifkan semua halaman.
+
+## 21. Admin Platform
+
+/admin
+- /admin/dashboard
+- /admin/users
+- /admin/templates
+- /admin/storage
+- /admin/reports
+- /admin/settings
+
+Admin platform berbeda dari admin sekolah. Dashboard sekolah belum termasuk MVP.
+
+---
+
+# BAGIAN VI — USER FLOW
+
+## 22. Flow Registrasi dan Membuat Website
+
+1. Pengguna membuka landing page.
+2. Klik Buat Website.
+3. Registrasi.
+4. Verifikasi email.
+5. Memilih kategori pengguna.
+6. Melengkapi profil.
+7. Memilih template.
+8. Mengatur tema.
+9. Preview website.
+10. Save Draft.
+11. Publish.
+12. Mendapatkan URL pribadi.
+
+## 23. Flow Membuat CV
+
+1. Login.
+2. Masuk dashboard.
+3. Klik Buat CV.
+4. Memilih jenis CV.
+5. Memilih data yang ingin ditampilkan.
+6. Memilih template.
+7. Mengatur desain.
+8. Preview.
+9. Export PDF.
+10. Download.
+
+## 24. Flow Dokumentasi PKL
+
+1. Login.
+2. Masuk menu Pengalaman.
+3. Tambahkan pengalaman PKL.
+4. Masukkan informasi perusahaan.
+5. Buat jurnal kegiatan.
+6. Tambahkan foto.
+7. Tambahkan hasil pekerjaan.
+8. Upload laporan.
+9. Atur privasi.
+10. Publikasikan pengalaman jika diinginkan.
+
+## 25. Flow Mentor
+
+1. Siswa membuat undangan mentor.
+2. Mentor menerima undangan.
+3. Mentor login.
+4. Siswa memberikan persetujuan akses.
+5. Mentor melihat jurnal yang dibagikan.
+6. Mentor memberikan komentar.
+7. Siswa melihat evaluasi.
+8. Siswa dapat mencabut akses.
+
+## 26. Flow Done-for-you Service
+
+1. Pengguna membuka halaman layanan.
+2. Memilih paket pembuatan website.
+3. Mengisi brief.
+4. Mengirimkan data dan dokumen.
+5. Admin meninjau pesanan.
+6. Admin mengerjakan website melalui akun atau workspace yang diotorisasi pengguna.
+7. Pengguna memeriksa hasil.
+8. Pengguna menyetujui publikasi.
+9. Website diterbitkan.
+
+Layanan ini dapat dilakukan secara manual pada MVP tanpa sistem order otomatis yang kompleks.
+
+---
+
+# BAGIAN VII — TECHNICAL SPECIFICATION
+
+## 27. Technology Stack
+
+Frontend:
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+
+Backend:
+- Supabase.
+- PostgreSQL.
+- Supabase Auth.
+- Supabase Storage.
+- Supabase Row Level Security.
+
+Hosting:
+- Vercel.
+
+PDF:
+- HTML/CSS-based PDF generation.
+- Browser rendering atau headless Chromium untuk hasil PDF.
+- Font yang mendukung karakter Indonesia.
+
+Version Control:
+- Git.
+- GitHub.
+
+## 28. Architecture
+
+Arsitektur utama:
+
+Frontend → Backend/API → Database & Storage → Rendering Engine.
+
+Komponen:
+1. Authentication.
+2. Profile Service.
+3. Experience Service.
+4. Journal Service.
+5. Portfolio Service.
+6. Website Renderer.
+7. Resume Renderer.
+8. Document Storage.
+
+Pisahkan business logic dari komponen UI.
+
+Template website harus menggunakan data profil yang sama, bukan menyimpan ulang informasi biodata di setiap template.
+
+## 29. Database Design
+
+Tabel utama:
+
+### User & Profile
+
+- profiles
+- user_settings
+
+### Education & Experience
+
+- educations
+- experiences
+- experience_activities
+- mentors
+- mentor_invitations
+- mentor_comments
+
+### Portfolio
+
+- projects
+- project_media
+- skills
+- certificates
+
+### Documents
+
+- documents
+
+### Website
+
+- websites
+- website_sections
+- website_themes
+- website_templates
+
+### Resume
+
+- resumes
+- resume_sections
+- resume_snapshots
+
+### Platform
+
+- subscriptions
+- plans
+- payments
+- admin_logs
+
+Relasi utama:
+
+- Satu user memiliki satu profile.
+- Satu user memiliki banyak education.
+- Satu user memiliki banyak experiences.
+- Satu experience dapat memiliki banyak activities.
+- Satu experience dapat memiliki banyak documents.
+- Satu user dapat memiliki banyak projects.
+- Satu user dapat memiliki banyak resumes.
+- Satu user memiliki satu website utama pada MVP.
+
+## 30. Database Security
+
+Wajib:
+- Row Level Security.
+- User ownership validation.
+- Protected storage.
+- Signed URLs untuk file privat.
+- Validasi tipe file.
+- Pembatasan ukuran upload.
+- Rate limiting pada endpoint sensitif.
+- Validasi akses mentor.
+- Audit log untuk aktivitas admin penting.
+
+Tidak boleh mengandalkan frontend untuk mengamankan data.
+
+Semua operasi sensitif harus divalidasi di backend dan database.
+
+## 31. Subdomain Architecture
+
+Domain utama:
+
+mycareer.id
+
+Subdomain pengguna:
+
+arifin.mycareer.id
+
+Persyaratan:
+- Wildcard DNS.
+- Wildcard SSL.
+- Middleware untuk membaca hostname.
+- Mapping hostname ke website pengguna.
+- Validasi username.
+- Penanganan slug yang tidak tersedia.
+- Reserved usernames untuk admin, login, dashboard, dan sistem.
+
+Pada MVP, subdomain dapat menggunakan satu domain utama dengan wildcard routing.
+
+Custom domain tidak wajib tersedia pada tahap pertama.
+
+## 32. File Storage
+
+Storage dibagi berdasarkan kepemilikan.
+
+Contoh struktur:
+
+users/{user_id}/profile/
+users/{user_id}/experiences/
+users/{user_id}/journals/
+users/{user_id}/projects/
+users/{user_id}/certificates/
+users/{user_id}/documents/
+
+Jangan menempatkan semua file dalam satu folder publik.
+
+---
+
+# BAGIAN VIII — NON-FUNCTIONAL REQUIREMENTS
+
+## 33. Performance
+
+Target awal:
+- Dashboard dapat digunakan dengan lancar.
+- Public website memiliki optimasi gambar.
+- Tidak memuat seluruh dokumen sekaligus.
+- Pagination pada jurnal dan dokumen.
+- PDF dapat dihasilkan tanpa membebani browser pengguna secara berlebihan.
+
+## 34. Reliability
+
+- Autosave.
+- Error handling.
+- Form validation.
+- Backup database.
+- Monitoring error.
+- Penanganan kegagalan upload.
+
+## 35. Privacy
+
+- Data profil pribadi tidak otomatis dipublikasikan.
+- Setiap section memiliki kontrol visibilitas.
+- Pengguna dapat menghapus dokumen.
+- Pengguna dapat menghapus akun.
+- Mentor hanya memiliki akses yang disetujui.
+- Dokumen sensitif tidak tersedia secara publik secara default.
+
+## 36. Accessibility
+
+- Kontras warna memadai.
+- Navigasi keyboard.
+- Label form jelas.
+- Responsive layout.
+- Ukuran teks mudah dibaca.
+- Tidak mengandalkan warna saja untuk menyampaikan status.
+
+---
+
+# BAGIAN IX — MONETIZATION
+
+## 37. Paket Produk
+
+Paket Free:
+- Satu website.
+- Template dasar.
+- Biodata.
+- Pendidikan.
+- Pengalaman dasar.
+- CV PDF dasar.
+- Subdomain.
+
+Paket Personal:
+- Tema tambahan.
+- Portofolio.
+- Dokumentasi.
+- Penyimpanan lebih besar.
+- CV lebih banyak.
+
+Paket Professional:
+- Template premium.
+- ATS CV.
+- Banyak versi CV.
+- Kustomisasi lebih lengkap.
+- Fitur tambahan.
+
+Done-for-you:
+- Setup website.
+- Penataan profil.
+- Penyusunan CV.
+- Pengisian portofolio.
+- Upload dokumentasi.
+
+Harga dan batas kapasitas ditentukan setelah validasi biaya infrastruktur serta minat pasar.
+
+---
+
+# BAGIAN X — ACCEPTANCE CRITERIA
+
+## 38. Kriteria MVP dianggap berhasil
+
+### Authentication
+- Pengguna dapat mendaftar dan login.
+- Pengguna hanya dapat mengakses akun sendiri.
+
+### Profile
+- Pengguna dapat mengisi dan mengedit biodata.
+- Data tersimpan dan muncul kembali setelah login.
+
+### Experience
+- Pengguna dapat menambahkan pengalaman.
+- Pengguna dapat mengedit dan menghapus pengalaman.
+
+### Journal
+- Pengguna dapat menambahkan kegiatan PKL.
+- Pengguna dapat mengunggah dokumentasi.
+- Pengguna dapat mengatur akses jurnal.
+
+### Website
+- Pengguna dapat memilih template.
+- Pengguna dapat mengatur tema.
+- Pengguna dapat preview website.
+- Website dapat diterbitkan melalui subdomain unik.
+- Pengunjung dapat membuka website publik.
+
+### CV
+- Pengguna dapat membuat CV dari profil.
+- Pengguna dapat memilih template.
+- PDF dapat diunduh.
+- Teks PDF dapat diekstrak.
+
+### Mentor
+- Mentor hanya dapat melihat jurnal yang diizinkan.
+- Mentor dapat memberikan komentar.
+- Pemilik dapat mencabut akses.
+
+### Security
+- User A tidak dapat membaca data privat User B.
+- File privat tidak dapat diakses tanpa otorisasi.
+- Hak akses divalidasi di server.
+
+---
+
+# BAGIAN XI — DEVELOPMENT ROADMAP
+
+## 39. Sprint Plan
+
+### Sprint 0 — Preparation
+- Finalisasi PRD.
+- Sitemap.
+- User flow.
+- UI/UX di Stitch.
+- Database schema.
+- Setup GitHub.
+- Setup development environment.
+
+### Sprint 1 — Foundation
+- Next.js setup.
+- Supabase connection.
+- Authentication.
+- Dashboard layout.
+- User profile.
+
+### Sprint 2 — Profile & Experience
+- Education CRUD.
+- Experience CRUD.
+- Skills CRUD.
+- Certificates CRUD.
+
+### Sprint 3 — Journal & Documents
+- Internship management.
+- Daily journal.
+- File upload.
+- Gallery.
+- Access control.
+
+### Sprint 4 — Website Builder
+- Template system.
+- Theme customization.
+- Section visibility.
+- Block ordering.
+- Live preview.
+
+### Sprint 5 — Publishing
+- Subdomain routing.
+- Website rendering.
+- Publish/unpublish.
+- Public website.
+
+### Sprint 6 — CV Builder
+- CV templates.
+- Resume data selection.
+- Preview.
+- PDF export.
+- Text extraction testing.
+
+### Sprint 7 — Mentor & Testing
+- Mentor invitations.
+- Mentor comments.
+- Security testing.
+- Responsive testing.
+- Bug fixing.
+
+### Sprint 8 — Pilot Launch
+- Deploy production.
+- Uji 5–10 pengguna.
+- Evaluasi.
+- Perbaikan UX.
+- Dokumentasi penggunaan.
+
+---
+
+# BAGIAN XII — PROJECT GOVERNANCE
+
+## 40. Prinsip Pengembangan
+
+1. Tidak mengubah struktur proyek tanpa alasan teknis.
+2. Tidak menghapus fitur yang sudah berjalan tanpa persetujuan.
+3. Setiap fitur harus mempunyai tujuan dan acceptance criteria.
+4. Setiap sprint harus menghasilkan perubahan yang dapat diuji.
+5. Setiap perubahan database harus menggunakan migration.
+6. Setiap fitur harus diuji sebelum deployment.
+7. Dokumentasi harus diperbarui.
+8. Gunakan GitHub untuk menyimpan histori pengembangan.
+
+## 41. Dokumentasi GitHub
+
+Struktur dokumentasi yang disarankan:
+
+docs/
+- PRD.md
+- SITEMAP.md
+- USER_FLOW.md
+- DATABASE_SCHEMA.md
+- API_SPECIFICATION.md
+- UI_DESIGN_GUIDE.md
+- DEVELOPMENT_ROADMAP.md
+- CHANGELOG.md
+
+README.md harus menjelaskan:
+- Tujuan produk.
+- Fitur.
+- Teknologi.
+- Cara instalasi.
+- Cara menjalankan proyek.
+- Status pengembangan.
+
+---
+
+# BAGIAN XIII — PRODUCT SUCCESS METRICS
+
+## 42. KPI Awal
+
+Metrik validasi:
+
+- 10 pengguna pertama berhasil registrasi.
+- Minimal 5 pengguna menyelesaikan profil.
+- Minimal 5 website berhasil diterbitkan.
+- Minimal 5 CV berhasil diunduh.
+- Minimal 3 pengguna mencoba fitur jurnal PKL.
+- Minimal 2 calon pelanggan menunjukkan kesediaan membayar.
+
+Angka tersebut adalah target eksperimen awal, bukan proyeksi penjualan.
+
+---
+
+# FINAL PRODUCT DEFINITION
+
+MyCareer adalah platform SaaS yang memungkinkan individu membangun, mengelola, dan mempublikasikan identitas profesional digital melalui website pribadi, CV, resume, pengalaman kerja, jurnal PKL, dokumentasi, dan portofolio.
+
+Platform menggunakan satu sumber data profil yang dapat diolah menjadi berbagai format publikasi.
+
+Model bisnis menggabungkan layanan self-service dan jasa kustomisasi website.
+
+Target awal adalah siswa SMK, dengan arsitektur yang memungkinkan pengembangan ke mahasiswa, profesional, freelancer, dan institusi pendidikan.
+
+**Prinsip utama produk: Enter Once, Build Many, Showcase Everywhere.**
+
+Masukkan data satu kali, bangun berbagai bentuk profil, dan tampilkan pengalaman di mana saja.# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+## MyCareer — Personal Website, CV & Digital Portfolio Platform
+
+**Versi:** 1.0  
+**Status:** Spesifikasi MVP  
+**Model bisnis:** SaaS + Done-for-you Service  
+**Target pasar awal:** Siswa SMK dan individu  
+**Target pasar lanjutan:** Mahasiswa, fresh graduate, profesional, freelancer, dan institusi pendidikan.
+
+---
+
+# BAGIAN I — PRODUCT OVERVIEW
+
+## 1. Latar Belakang
+
+Banyak orang memiliki pengalaman, keterampilan, pendidikan, dan hasil pekerjaan, tetapi tidak mempunyai media yang terstruktur untuk menyimpan dan menampilkannya.
+
+CV konvensional hanya menampilkan ringkasan informasi. Pengalaman seperti PKL, kegiatan organisasi, proyek sekolah, dan dokumentasi pekerjaan sering kali tidak terdokumentasi dengan baik.
+
+MyCareer hadir sebagai platform yang membantu seseorang membangun identitas profesional digital melalui satu akun.
+
+Pengguna dapat:
+- Membuat profil profesional.
+- Membuat website pribadi.
+- Mengelola riwayat pendidikan dan pengalaman.
+- Mendokumentasikan kegiatan PKL.
+- Menyimpan foto, video, dan dokumen.
+- Membuat CV visual dan ATS-friendly.
+- Menerbitkan portofolio secara online.
+
+## 2. Product Vision
+
+"Setiap orang memiliki ruang digital untuk menyimpan, mengembangkan, dan menunjukkan perjalanan pendidikan serta profesionalnya."
+
+## 3. Product Mission
+
+1. Mempermudah pembuatan CV profesional.
+2. Menyediakan website pribadi tanpa kemampuan coding.
+3. Membantu siswa mendokumentasikan pengalaman PKL.
+4. Menyatukan biodata, pengalaman, dan portofolio.
+5. Membantu pengguna membangun personal branding sejak dini.
+
+## 4. Target Pengguna
+
+### Primary users
+
+**A. Siswa SMK**
+- Membutuhkan CV untuk PKL dan pekerjaan.
+- Memiliki pengalaman praktik.
+- Membutuhkan jurnal kegiatan.
+- Memerlukan tempat penyimpanan laporan dan dokumentasi.
+
+**B. Fresh Graduate**
+- Membutuhkan CV profesional.
+- Memiliki pengalaman magang, organisasi, dan proyek.
+- Membutuhkan portofolio.
+
+### Secondary users
+
+- Mahasiswa.
+- Pencari kerja.
+- Profesional.
+- Freelancer.
+- Kreator.
+
+### Supporting users
+
+**Pembimbing PKL / Mentor**
+
+Memiliki akses terbatas untuk melihat jurnal siswa dan memberikan komentar atau evaluasi jika siswa memberikan izin.
+
+---
+
+# BAGIAN II — PRODUCT SCOPE
+
+## 5. Fitur Utama MVP
+
+MVP terdiri dari sembilan modul.
+
+| No. | Modul | Prioritas |
+|---|---|---|
+| 1 | Authentication & User Management | P0 |
+| 2 | Profile Builder | P0 |
+| 3 | Education & Experience Manager | P0 |
+| 4 | Experience Journal / PKL | P0 |
+| 5 | Document & Media Storage | P0 |
+| 6 | Personal Website Builder | P0 |
+| 7 | Template & Theme System | P0 |
+| 8 | CV / Resume PDF Generator | P0 |
+| 9 | Mentor Access & Review | P1 |
+
+P0 = harus tersedia untuk MVP.  
+P1 = fitur pendukung yang dapat dirilis setelah fungsi inti stabil.
+
+## 6. Fitur di Luar MVP
+
+Fitur berikut tidak dikerjakan pada tahap pertama:
+
+- Manajemen banyak sekolah.
+- Dashboard administrasi sekolah.
+- Manajemen kelas dan rombongan belajar.
+- AI CV Writer.
+- AI Job Matching.
+- Integrasi lowongan kerja.
+- Pembayaran otomatis.
+- Custom domain pengguna.
+- Analitik pengunjung tingkat lanjut.
+- Mobile application.
+- Sistem penilaian PKL yang kompleks.
+
+Arsitektur harus memungkinkan fitur tersebut ditambahkan tanpa membongkar seluruh sistem.
+
+---
+
+# BAGIAN III — FUNCTIONAL REQUIREMENTS
+
+## 7. Authentication & Account Management
+
+Pengguna dapat:
+
+- Registrasi dengan email dan password.
+- Login dan logout.
+- Reset password.
+- Mengubah informasi akun.
+- Menghapus akun.
+- Memverifikasi email.
+
+Kategori akun:
+- Student.
+- Job Seeker.
+- Professional.
+- Freelancer.
+- Mentor.
+
+Pada MVP, mentor tidak harus memiliki dashboard khusus sekolah. Akses mentor dapat diberikan melalui undangan dari pemilik jurnal.
+
+## 8. Profile Builder
+
+Setiap pengguna memiliki satu profil utama.
+
+### A. Personal Information
+
+Field:
+- Full Name.
+- Profile Photo.
+- Professional Title.
+- Email.
+- Phone / WhatsApp.
+- Address (opsional).
+- Birth Date (opsional).
+- LinkedIn.
+- Website.
+- Social Media.
+
+### B. About Me
+
+- Professional Summary.
+- Personal Description.
+- Career Objective.
+
+### C. Education
+
+Setiap pengguna dapat menambahkan banyak riwayat pendidikan.
+
+Field:
+- Institution.
+- Education Level.
+- Major.
+- Start Year.
+- End Year.
+- Description.
+- Achievement.
+
+### D. Skills
+
+Field:
+- Skill Name.
+- Skill Category.
+- Proficiency Level.
+- Description.
+
+Kategori:
+- Technical Skills.
+- Soft Skills.
+- Language Skills.
+- Other Skills.
+
+### E. Achievements
+
+Field:
+- Achievement Name.
+- Institution.
+- Date.
+- Description.
+- Supporting Document.
+
+Semua data mendukung Create, Read, Update, Delete (CRUD).
+
+## 9. Experience Manager
+
+Mendukung beberapa jenis pengalaman:
+
+- Internship / PKL.
+- Work Experience.
+- Organization.
+- Volunteer.
+- Training.
+- Freelance.
+
+Setiap pengalaman memiliki:
+
+- Title / Position.
+- Company / Institution.
+- Location.
+- Start Date.
+- End Date.
+- Description.
+- Responsibilities.
+- Achievements.
+- Supporting Documents.
+
+Pengguna dapat menambahkan pengalaman tanpa batas jumlah secara fungsional, dengan batas kapasitas dan paket yang dapat ditentukan kemudian.
+
+## 10. Experience Journal / PKL System
+
+Ini merupakan fitur diferensiasi produk.
+
+### A. Internship Information
+
+Field:
+- Company Name.
+- Company Address.
+- Department.
+- Internship Position.
+- Start Date.
+- End Date.
+- School Name.
+- School Supervisor.
+- Workplace Supervisor.
+- Internship Description.
+- Learning Objectives.
+
+### B. Daily Activity Journal
+
+Setiap kegiatan mempunyai:
+
+- Activity Date.
+- Activity Title.
+- Activity Description.
+- Tasks.
+- Results.
+- Skills Learned.
+- Photo Documentation.
+- Supporting Files.
+
+Fungsi:
+- Tambah kegiatan.
+- Edit kegiatan.
+- Hapus kegiatan.
+- Lihat berdasarkan tanggal.
+- Filter berdasarkan periode.
+- Tampilan timeline.
+- Ekspor jurnal menjadi PDF pada tahap pengembangan berikutnya.
+
+### C. Documentation Gallery
+
+Mendukung:
+- Foto.
+- Video melalui link atau unggahan yang diizinkan.
+- Dokumen.
+- Deskripsi dokumentasi.
+- Tanggal kegiatan.
+
+### D. Project Results
+
+Pengguna dapat menghubungkan kegiatan dengan hasil proyek.
+
+Contoh:
+
+Proyek: Instalasi Jaringan LAN.
+
+Informasi:
+- Permasalahan.
+- Tujuan.
+- Proses pengerjaan.
+- Tools yang digunakan.
+- Hasil akhir.
+- Foto.
+- Video demonstrasi.
+- File pendukung.
+
+### E. Internship Report
+
+Pengguna dapat mengunggah laporan PKL dalam PDF.
+
+Pada MVP, laporan disimpan dan dapat diatur aksesnya. Pembuatan laporan otomatis dari jurnal menjadi fitur lanjutan.
+
+### F. Mentor Access
+
+Alur:
+1. Pemilik jurnal membuat undangan mentor.
+2. Sistem menghasilkan undangan dengan token unik.
+3. Mentor login atau membuat akun.
+4. Pemilik menyetujui akses mentor.
+5. Mentor dapat melihat jurnal yang diizinkan.
+6. Mentor dapat memberikan komentar dan evaluasi.
+7. Pemilik dapat mencabut akses kapan saja.
+
+Hak akses mentor bersifat terbatas dan tidak dapat mengubah biodata atau menghapus jurnal siswa.
+
+## 11. Document & Media Storage
+
+Jenis dokumen:
+- PDF.
+- JPG / JPEG.
+- PNG.
+- WEBP.
+- Format video yang didukung, jika diaktifkan.
+
+Setiap file memiliki:
+- File Name.
+- File Type.
+- File Size.
+- Upload Date.
+- Owner.
+- Related Experience / Project.
+- Visibility.
+
+Tingkat akses:
+- Private.
+- Public.
+- Unlisted.
+
+Dokumen pribadi tidak boleh bisa diakses hanya dengan menebak URL file.
+
+## 12. Personal Website Builder
+
+Setiap pengguna memiliki satu website publik.
+
+Contoh:
+
+https://arifin.mycareer.id
+
+### A. Website Sections
+
+1. Hero / Introduction.
+2. About Me.
+3. Education.
+4. Experience.
+5. Skills.
+6. Projects.
+7. Experience Journal.
+8. Certificates.
+9. Achievements.
+10. Contact.
+
+### B. Theme Customization
+
+Pengguna dapat mengatur:
+
+- Template.
+- Primary Color.
+- Secondary Color.
+- Font.
+- Font Size.
+- Layout.
+- Profile Photo.
+- Banner.
+- Section Visibility.
+- Section Order.
+- Navigation Menu.
+
+### C. Visual Editor
+
+Pengguna memilih template yang sudah disediakan kemudian mengubah:
+- Warna.
+- Font.
+- Gambar.
+- Isi teks.
+- Urutan section.
+- Tampilan elemen.
+
+### D. Limited Block Editor
+
+Pengguna dapat:
+- Menambahkan section yang tersedia.
+- Menyembunyikan section.
+- Mengurutkan section.
+- Mengganti jenis layout dalam batas template.
+- Menambahkan elemen seperti teks, gambar, tombol, dan galeri.
+
+MVP tidak menyediakan kebebasan mengedit HTML/CSS atau membuat layout tanpa batas.
+
+### E. Website Publishing
+
+Fitur:
+- Preview.
+- Save Draft.
+- Publish.
+- Unpublish.
+- Edit URL slug.
+- Public / Private.
+- SEO Title.
+- SEO Description.
+
+URL menggunakan wildcard subdomain:
+
+{username}.mycareer.id
+
+Satu username harus unik dan tervalidasi.
+
+## 13. CV / Resume Builder
+
+### A. CV Types
+
+1. Professional CV.
+2. ATS-Friendly Resume.
+3. Student CV.
+4. Internship CV.
+5. Creative Portfolio CV.
+
+### B. PDF Export
+
+Pengguna dapat:
+- Memilih template.
+- Mengatur bagian yang ditampilkan.
+- Mengatur urutan bagian.
+- Mengatur ukuran A4.
+- Memilih satu atau beberapa halaman.
+- Melihat preview.
+- Mengunduh PDF.
+
+### C. ATS Requirements
+
+Template ATS:
+- Mengutamakan satu kolom.
+- Menggunakan heading standar.
+- Menghindari layout kompleks.
+- Tidak menggunakan grafik sebagai pengganti teks.
+- Memastikan teks PDF dapat diekstrak.
+- Mendukung urutan informasi kronologis terbalik.
+
+ATS-friendly tidak menjamin CV lolos seleksi. Sistem hanya mengoptimalkan keterbacaan dan struktur dokumen.
+
+### D. Multiple Resume Profiles
+
+Pengguna dapat membuat beberapa versi CV dari satu sumber profil.
+
+Contoh:
+- CV untuk teknisi.
+- CV untuk administrasi.
+- CV untuk magang.
+
+Perubahan pada data utama tidak boleh merusak versi CV yang sudah disimpan. Simpan konfigurasi dan snapshot data saat CV diterbitkan.
+
+---
+
+# BAGIAN IV — USER EXPERIENCE
+
+## 14. Onboarding
+
+Setelah registrasi, pengguna memilih kategori:
+
+- Saya siswa SMK.
+- Saya mahasiswa.
+- Saya fresh graduate.
+- Saya profesional.
+- Saya freelancer.
+
+Sistem memberikan panduan berdasarkan pilihan.
+
+Contoh untuk siswa SMK:
+
+1. Lengkapi biodata.
+2. Masukkan pendidikan.
+3. Tambahkan pengalaman PKL.
+4. Dokumentasikan kegiatan.
+5. Tambahkan proyek.
+6. Buat CV.
+7. Terbitkan website.
+
+Pengguna dapat melewati langkah yang belum diperlukan.
+
+## 15. Dashboard
+
+Komponen:
+- Welcome Message.
+- Profile Completion.
+- Website Status.
+- Website URL.
+- CV List.
+- Recent Activities.
+- Experience Summary.
+- Storage Usage.
+- Quick Actions.
+
+Quick Actions:
+- Edit Biodata.
+- Tambah Pengalaman.
+- Tambah Jurnal PKL.
+- Tambah Proyek.
+- Buat CV.
+- Preview Website.
+
+## 16. Autosave
+
+MVP harus mendukung penyimpanan otomatis pada form editor dengan indikator:
+
+- Saving...
+- Saved.
+- Failed to Save.
+
+Sistem tidak boleh menghilangkan data pengguna ketika terjadi kesalahan jaringan.
+
+## 17. Responsive Design
+
+Prioritas perangkat:
+1. Mobile.
+2. Desktop.
+3. Tablet.
+
+Siswa harus dapat mengunggah foto kegiatan dan memperbarui jurnal melalui smartphone.
+
+Editor website dapat menggunakan navigasi tab pada mobile.
+
+---
+
+# BAGIAN V — SITEMAP
+
+## 18. Public Website
+
+/
+- /templates
+- /features
+- /pricing
+- /about
+- /guide
+- /login
+- /register
+- /forgot-password
+
+## 19. User Dashboard
+
+/dashboard
+- /dashboard/profile
+- /dashboard/education
+- /dashboard/experience
+- /dashboard/experience/new
+- /dashboard/internship
+- /dashboard/internship/:id
+- /dashboard/internship/:id/journal
+- /dashboard/internship/:id/documents
+- /dashboard/internship/:id/mentor
+- /dashboard/projects
+- /dashboard/projects/:id
+- /dashboard/skills
+- /dashboard/certificates
+- /dashboard/documents
+- /dashboard/website
+- /dashboard/website/editor
+- /dashboard/website/theme
+- /dashboard/resumes
+- /dashboard/resumes/:id
+- /dashboard/settings
+
+## 20. Public User Website
+
+/{username}
+- /{username}/about
+- /{username}/education
+- /{username}/experience
+- /{username}/projects
+- /{username}/journal
+- /{username}/certificates
+- /{username}/contact
+
+Halaman publik dapat dikonfigurasi. Tidak semua pengguna harus mengaktifkan semua halaman.
+
+## 21. Admin Platform
+
+/admin
+- /admin/dashboard
+- /admin/users
+- /admin/templates
+- /admin/storage
+- /admin/reports
+- /admin/settings
+
+Admin platform berbeda dari admin sekolah. Dashboard sekolah belum termasuk MVP.
+
+---
+
+# BAGIAN VI — USER FLOW
+
+## 22. Flow Registrasi dan Membuat Website
+
+1. Pengguna membuka landing page.
+2. Klik Buat Website.
+3. Registrasi.
+4. Verifikasi email.
+5. Memilih kategori pengguna.
+6. Melengkapi profil.
+7. Memilih template.
+8. Mengatur tema.
+9. Preview website.
+10. Save Draft.
+11. Publish.
+12. Mendapatkan URL pribadi.
+
+## 23. Flow Membuat CV
+
+1. Login.
+2. Masuk dashboard.
+3. Klik Buat CV.
+4. Memilih jenis CV.
+5. Memilih data yang ingin ditampilkan.
+6. Memilih template.
+7. Mengatur desain.
+8. Preview.
+9. Export PDF.
+10. Download.
+
+## 24. Flow Dokumentasi PKL
+
+1. Login.
+2. Masuk menu Pengalaman.
+3. Tambahkan pengalaman PKL.
+4. Masukkan informasi perusahaan.
+5. Buat jurnal kegiatan.
+6. Tambahkan foto.
+7. Tambahkan hasil pekerjaan.
+8. Upload laporan.
+9. Atur privasi.
+10. Publikasikan pengalaman jika diinginkan.
+
+## 25. Flow Mentor
+
+1. Siswa membuat undangan mentor.
+2. Mentor menerima undangan.
+3. Mentor login.
+4. Siswa memberikan persetujuan akses.
+5. Mentor melihat jurnal yang dibagikan.
+6. Mentor memberikan komentar.
+7. Siswa melihat evaluasi.
+8. Siswa dapat mencabut akses.
+
+## 26. Flow Done-for-you Service
+
+1. Pengguna membuka halaman layanan.
+2. Memilih paket pembuatan website.
+3. Mengisi brief.
+4. Mengirimkan data dan dokumen.
+5. Admin meninjau pesanan.
+6. Admin mengerjakan website melalui akun atau workspace yang diotorisasi pengguna.
+7. Pengguna memeriksa hasil.
+8. Pengguna menyetujui publikasi.
+9. Website diterbitkan.
+
+Layanan ini dapat dilakukan secara manual pada MVP tanpa sistem order otomatis yang kompleks.
+
+---
+
+# BAGIAN VII — TECHNICAL SPECIFICATION
+
+## 27. Technology Stack
+
+Frontend:
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+
+Backend:
+- Supabase.
+- PostgreSQL.
+- Supabase Auth.
+- Supabase Storage.
+- Supabase Row Level Security.
+
+Hosting:
+- Vercel.
+
+PDF:
+- HTML/CSS-based PDF generation.
+- Browser rendering atau headless Chromium untuk hasil PDF.
+- Font yang mendukung karakter Indonesia.
+
+Version Control:
+- Git.
+- GitHub.
+
+## 28. Architecture
+
+Arsitektur utama:
+
+Frontend → Backend/API → Database & Storage → Rendering Engine.
+
+Komponen:
+1. Authentication.
+2. Profile Service.
+3. Experience Service.
+4. Journal Service.
+5. Portfolio Service.
+6. Website Renderer.
+7. Resume Renderer.
+8. Document Storage.
+
+Pisahkan business logic dari komponen UI.
+
+Template website harus menggunakan data profil yang sama, bukan menyimpan ulang informasi biodata di setiap template.
+
+## 29. Database Design
+
+Tabel utama:
+
+### User & Profile
+
+- profiles
+- user_settings
+
+### Education & Experience
+
+- educations
+- experiences
+- experience_activities
+- mentors
+- mentor_invitations
+- mentor_comments
+
+### Portfolio
+
+- projects
+- project_media
+- skills
+- certificates
+
+### Documents
+
+- documents
+
+### Website
+
+- websites
+- website_sections
+- website_themes
+- website_templates
+
+### Resume
+
+- resumes
+- resume_sections
+- resume_snapshots
+
+### Platform
+
+- subscriptions
+- plans
+- payments
+- admin_logs
+
+Relasi utama:
+
+- Satu user memiliki satu profile.
+- Satu user memiliki banyak education.
+- Satu user memiliki banyak experiences.
+- Satu experience dapat memiliki banyak activities.
+- Satu experience dapat memiliki banyak documents.
+- Satu user dapat memiliki banyak projects.
+- Satu user dapat memiliki banyak resumes.
+- Satu user memiliki satu website utama pada MVP.
+
+## 30. Database Security
+
+Wajib:
+- Row Level Security.
+- User ownership validation.
+- Protected storage.
+- Signed URLs untuk file privat.
+- Validasi tipe file.
+- Pembatasan ukuran upload.
+- Rate limiting pada endpoint sensitif.
+- Validasi akses mentor.
+- Audit log untuk aktivitas admin penting.
+
+Tidak boleh mengandalkan frontend untuk mengamankan data.
+
+Semua operasi sensitif harus divalidasi di backend dan database.
+
+## 31. Subdomain Architecture
+
+Domain utama:
+
+mycareer.id
+
+Subdomain pengguna:
+
+arifin.mycareer.id
+
+Persyaratan:
+- Wildcard DNS.
+- Wildcard SSL.
+- Middleware untuk membaca hostname.
+- Mapping hostname ke website pengguna.
+- Validasi username.
+- Penanganan slug yang tidak tersedia.
+- Reserved usernames untuk admin, login, dashboard, dan sistem.
+
+Pada MVP, subdomain dapat menggunakan satu domain utama dengan wildcard routing.
+
+Custom domain tidak wajib tersedia pada tahap pertama.
+
+## 32. File Storage
+
+Storage dibagi berdasarkan kepemilikan.
+
+Contoh struktur:
+
+users/{user_id}/profile/
+users/{user_id}/experiences/
+users/{user_id}/journals/
+users/{user_id}/projects/
+users/{user_id}/certificates/
+users/{user_id}/documents/
+
+Jangan menempatkan semua file dalam satu folder publik.
+
+---
+
+# BAGIAN VIII — NON-FUNCTIONAL REQUIREMENTS
+
+## 33. Performance
+
+Target awal:
+- Dashboard dapat digunakan dengan lancar.
+- Public website memiliki optimasi gambar.
+- Tidak memuat seluruh dokumen sekaligus.
+- Pagination pada jurnal dan dokumen.
+- PDF dapat dihasilkan tanpa membebani browser pengguna secara berlebihan.
+
+## 34. Reliability
+
+- Autosave.
+- Error handling.
+- Form validation.
+- Backup database.
+- Monitoring error.
+- Penanganan kegagalan upload.
+
+## 35. Privacy
+
+- Data profil pribadi tidak otomatis dipublikasikan.
+- Setiap section memiliki kontrol visibilitas.
+- Pengguna dapat menghapus dokumen.
+- Pengguna dapat menghapus akun.
+- Mentor hanya memiliki akses yang disetujui.
+- Dokumen sensitif tidak tersedia secara publik secara default.
+
+## 36. Accessibility
+
+- Kontras warna memadai.
+- Navigasi keyboard.
+- Label form jelas.
+- Responsive layout.
+- Ukuran teks mudah dibaca.
+- Tidak mengandalkan warna saja untuk menyampaikan status.
+
+---
+
+# BAGIAN IX — MONETIZATION
+
+## 37. Paket Produk
+
+Paket Free:
+- Satu website.
+- Template dasar.
+- Biodata.
+- Pendidikan.
+- Pengalaman dasar.
+- CV PDF dasar.
+- Subdomain.
+
+Paket Personal:
+- Tema tambahan.
+- Portofolio.
+- Dokumentasi.
+- Penyimpanan lebih besar.
+- CV lebih banyak.
+
+Paket Professional:
+- Template premium.
+- ATS CV.
+- Banyak versi CV.
+- Kustomisasi lebih lengkap.
+- Fitur tambahan.
+
+Done-for-you:
+- Setup website.
+- Penataan profil.
+- Penyusunan CV.
+- Pengisian portofolio.
+- Upload dokumentasi.
+
+Harga dan batas kapasitas ditentukan setelah validasi biaya infrastruktur serta minat pasar.
+
+---
+
+# BAGIAN X — ACCEPTANCE CRITERIA
+
+## 38. Kriteria MVP dianggap berhasil
+
+### Authentication
+- Pengguna dapat mendaftar dan login.
+- Pengguna hanya dapat mengakses akun sendiri.
+
+### Profile
+- Pengguna dapat mengisi dan mengedit biodata.
+- Data tersimpan dan muncul kembali setelah login.
+
+### Experience
+- Pengguna dapat menambahkan pengalaman.
+- Pengguna dapat mengedit dan menghapus pengalaman.
+
+### Journal
+- Pengguna dapat menambahkan kegiatan PKL.
+- Pengguna dapat mengunggah dokumentasi.
+- Pengguna dapat mengatur akses jurnal.
+
+### Website
+- Pengguna dapat memilih template.
+- Pengguna dapat mengatur tema.
+- Pengguna dapat preview website.
+- Website dapat diterbitkan melalui subdomain unik.
+- Pengunjung dapat membuka website publik.
+
+### CV
+- Pengguna dapat membuat CV dari profil.
+- Pengguna dapat memilih template.
+- PDF dapat diunduh.
+- Teks PDF dapat diekstrak.
+
+### Mentor
+- Mentor hanya dapat melihat jurnal yang diizinkan.
+- Mentor dapat memberikan komentar.
+- Pemilik dapat mencabut akses.
+
+### Security
+- User A tidak dapat membaca data privat User B.
+- File privat tidak dapat diakses tanpa otorisasi.
+- Hak akses divalidasi di server.
+
+---
+
+# BAGIAN XI — DEVELOPMENT ROADMAP
+
+## 39. Sprint Plan
+
+### Sprint 0 — Preparation
+- Finalisasi PRD.
+- Sitemap.
+- User flow.
+- UI/UX di Stitch.
+- Database schema.
+- Setup GitHub.
+- Setup development environment.
+
+### Sprint 1 — Foundation
+- Next.js setup.
+- Supabase connection.
+- Authentication.
+- Dashboard layout.
+- User profile.
+
+### Sprint 2 — Profile & Experience
+- Education CRUD.
+- Experience CRUD.
+- Skills CRUD.
+- Certificates CRUD.
+
+### Sprint 3 — Journal & Documents
+- Internship management.
+- Daily journal.
+- File upload.
+- Gallery.
+- Access control.
+
+### Sprint 4 — Website Builder
+- Template system.
+- Theme customization.
+- Section visibility.
+- Block ordering.
+- Live preview.
+
+### Sprint 5 — Publishing
+- Subdomain routing.
+- Website rendering.
+- Publish/unpublish.
+- Public website.
+
+### Sprint 6 — CV Builder
+- CV templates.
+- Resume data selection.
+- Preview.
+- PDF export.
+- Text extraction testing.
+
+### Sprint 7 — Mentor & Testing
+- Mentor invitations.
+- Mentor comments.
+- Security testing.
+- Responsive testing.
+- Bug fixing.
+
+### Sprint 8 — Pilot Launch
+- Deploy production.
+- Uji 5–10 pengguna.
+- Evaluasi.
+- Perbaikan UX.
+- Dokumentasi penggunaan.
+
+---
+
+# BAGIAN XII — PROJECT GOVERNANCE
+
+## 40. Prinsip Pengembangan
+
+1. Tidak mengubah struktur proyek tanpa alasan teknis.
+2. Tidak menghapus fitur yang sudah berjalan tanpa persetujuan.
+3. Setiap fitur harus mempunyai tujuan dan acceptance criteria.
+4. Setiap sprint harus menghasilkan perubahan yang dapat diuji.
+5. Setiap perubahan database harus menggunakan migration.
+6. Setiap fitur harus diuji sebelum deployment.
+7. Dokumentasi harus diperbarui.
+8. Gunakan GitHub untuk menyimpan histori pengembangan.
+
+## 41. Dokumentasi GitHub
+
+Struktur dokumentasi yang disarankan:
+
+docs/
+- PRD.md
+- SITEMAP.md
+- USER_FLOW.md
+- DATABASE_SCHEMA.md
+- API_SPECIFICATION.md
+- UI_DESIGN_GUIDE.md
+- DEVELOPMENT_ROADMAP.md
+- CHANGELOG.md
+
+README.md harus menjelaskan:
+- Tujuan produk.
+- Fitur.
+- Teknologi.
+- Cara instalasi.
+- Cara menjalankan proyek.
+- Status pengembangan.
+
+---
+
+# BAGIAN XIII — PRODUCT SUCCESS METRICS
+
+## 42. KPI Awal
+
+Metrik validasi:
+
+- 10 pengguna pertama berhasil registrasi.
+- Minimal 5 pengguna menyelesaikan profil.
+- Minimal 5 website berhasil diterbitkan.
+- Minimal 5 CV berhasil diunduh.
+- Minimal 3 pengguna mencoba fitur jurnal PKL.
+- Minimal 2 calon pelanggan menunjukkan kesediaan membayar.
+
+Angka tersebut adalah target eksperimen awal, bukan proyeksi penjualan.
+
+---
+
+# FINAL PRODUCT DEFINITION
+
+MyCareer adalah platform SaaS yang memungkinkan individu membangun, mengelola, dan mempublikasikan identitas profesional digital melalui website pribadi, CV, resume, pengalaman kerja, jurnal PKL, dokumentasi, dan portofolio.
+
+Platform menggunakan satu sumber data profil yang dapat diolah menjadi berbagai format publikasi.
+
+Model bisnis menggabungkan layanan self-service dan jasa kustomisasi website.
+
+Target awal adalah siswa SMK, dengan arsitektur yang memungkinkan pengembangan ke mahasiswa, profesional, freelancer, dan institusi pendidikan.
+
+**Prinsip utama produk: Enter Once, Build Many, Showcase Everywhere.**
+
+Masukkan data satu kali, bangun berbagai bentuk profil, dan tampilkan pengalaman di mana saja.
